@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="O guia do servidor público: do PCA à fiscalização. E-book com 12 capítulos curtos, casos práticos e checklists, baseado na Lei 14.133/2021.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Licitação na Prática – o guia do servidor público">
+<meta property="og:description" content="Do PCA à fiscalização: DFD, ETP, pesquisa de preços, Termo de Referência e o papel do fiscal, em linguagem simples.">
+<meta property="og:image" content="https://rodolphoslemos.github.io/licitacao-na-pratica/img/capa.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23E3A008%22/%3E%3Cpath d=%22M50 2A48 48 0 0 0 50 98Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M28 52 44 68 74 34%22 fill=%22none%22 stroke=%22%230B1F3A%22 stroke-width=%229%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>Licitação na Prática</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: faixas alternadas marinho/claro, como o miolo do guia; uma coluna de leitura de ~68ch, grades que viram coluna no celular */
+:root{
+  --marinho-profundo:#0B1F3A; --marinho:#153A6B; --ambar:#E3A008; --cinza:#5A6B85;
+  --azul-claro:#B8C4D6; --gelo:#F4F6FA; --branco:#FFFFFF; --linha:#DFE4EE;
+  --display:"Poppins",system-ui,sans-serif; --texto:"Inter",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--branco);color:var(--marinho-profundo);font:400 1.0625rem/1.6 var(--texto);margin:0}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:clamp(3rem,7vw,5.5rem)}
+.escuro{background:var(--marinho-profundo);color:var(--branco)}
+.gelo{background:var(--gelo)}
+.rotulo{font:600 .78rem var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--marinho);display:inline-block;background:linear-gradient(transparent 55%,var(--ambar) 55%);padding:0 .15em;margin-bottom:1rem}
+.escuro .rotulo{color:var(--ambar);background:none;padding:0}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.18;color:var(--marinho);max-width:24ch}
+.escuro h2{color:var(--branco)}
+.lead{font-size:1.15rem;color:var(--cinza);max-width:62ch;margin-top:1rem}
+.escuro .lead{color:var(--azul-claro)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--ambar);color:var(--marinho-profundo);font:700 1.05rem var(--display);padding:1rem 1.6rem;border-radius:.6rem;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(227,160,8,.7)}
+.btn:focus-visible{outline:3px solid var(--branco);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+
+/* hero */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem);position:relative;overflow:hidden}
+.hero .marca{position:absolute;right:-180px;bottom:-60px;width:560px;opacity:.05;pointer-events:none}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:clamp(2rem,5vw,3.5rem)}
+.logo{display:flex;align-items:center;gap:.7rem;font:700 1rem/1.1 var(--display)}
+.logo svg{width:40px;height:40px}
+.logo small{display:block;font:600 .62rem var(--display);letter-spacing:.3em;color:var(--ambar)}
+.selo{border:1.5px solid var(--branco);border-radius:99px;padding:.35rem .9rem;font:600 .7rem var(--display);letter-spacing:.08em}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4rem);align-items:center;position:relative}
+.hero h1{font-size:clamp(2.6rem,6.5vw,4.4rem);line-height:1.08;text-transform:uppercase;letter-spacing:-.01em}
+.hero h1 span{color:var(--ambar)}
+.hero .sub{font:500 clamp(1.1rem,2vw,1.35rem)/1.4 var(--texto);color:var(--azul-claro);margin:1rem 0 1.5rem}
+.hero .gancho{color:var(--branco);max-width:46ch;margin-bottom:2rem}
+.hero .fatos{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:1.1rem;font-size:.88rem;color:var(--azul-claro)}
+.hero .fatos span::before{content:"✓ ";color:var(--ambar);font-weight:700}
+.capa3d{perspective:1400px;justify-self:center;width:min(100%,340px)}
+.capa3d img{border-radius:4px 10px 10px 4px;transform:rotateY(-14deg) rotateX(3deg);box-shadow:-2px 0 0 #081629, 24px 34px 60px -12px rgba(0,0,0,.6);border-left:6px solid #081629}
+
+/* dor */
+.dor{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.cena{border-left:4px solid var(--ambar);padding:.2rem 0 .2rem 1.2rem;font-size:1.15rem;color:var(--marinho)}
+.cena p+p{margin-top:.8rem}
+.cena strong{font-family:var(--display)}
+
+/* público */
+.perfis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:2.2rem}
+.perfil{background:var(--branco);border:1px solid var(--linha);border-radius:.8rem;padding:1.4rem}
+.perfil svg{width:38px;height:38px;stroke:var(--marinho);margin-bottom:.9rem}
+.perfil h3{font-size:1.05rem;color:var(--marinho);margin-bottom:.4rem}
+.perfil p{color:var(--cinza);font-size:.97rem}
+.perfil .ir{margin-top:.8rem;font:600 .8rem var(--display);color:var(--marinho)}
+
+/* sumário */
+.partes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:2.2rem}
+.parte{border:1px solid rgba(184,196,214,.25);border-radius:.8rem;padding:1.4rem;min-width:0}
+.parte h3{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ambar);margin-bottom:.3rem}
+.parte .tit{font:600 1.08rem var(--display);margin-bottom:1rem}
+.parte ol{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+.parte li{display:grid;grid-template-columns:1.6rem 1fr auto;gap:.5rem;font-size:.95rem;color:var(--azul-claro);align-items:baseline}
+.parte li b{color:var(--branco);font-family:var(--display);font-variant-numeric:tabular-nums}
+.parte li i{font-style:normal;font-size:.78rem;color:var(--azul-claro);white-space:nowrap;font-variant-numeric:tabular-nums}
+.total{margin-top:1.4rem;color:var(--azul-claro);font-size:.92rem}
+
+/* por dentro */
+.paginas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:2.2rem}
+.paginas figure{margin:0}
+.paginas img{border:1px solid var(--linha);border-radius:.4rem;box-shadow:0 12px 28px -16px rgba(11,31,58,.45)}
+.paginas figcaption{font-size:.85rem;color:var(--cinza);margin-top:.6rem}
+
+/* diferenciais */
+.difs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 2.4rem;margin-top:2.2rem}
+.dif{display:grid;grid-template-columns:44px 1fr;gap:1rem;align-items:start}
+.dif svg{width:44px;height:44px;stroke:var(--ambar)}
+.dif h3{font-size:1.05rem;color:var(--marinho);margin-bottom:.3rem}
+.dif p{color:var(--cinza);font-size:.97rem}
+
+/* autor */
+.autor{display:grid;grid-template-columns:260px 1fr;gap:clamp(1.6rem,4vw,3rem);align-items:center}
+.autor img{border-radius:.8rem}
+.autor .cred{font:600 .95rem var(--display);color:var(--marinho);margin:.6rem 0 1rem}
+.autor p+p{margin-top:.8rem}
+.autor .txt p{color:var(--cinza)}
+
+/* oferta */
+.oferta{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.caixa{background:var(--branco);color:var(--marinho-profundo);border-radius:1rem;padding:clamp(1.6rem,3vw,2.4rem)}
+.caixa .de{font-size:.95rem;color:var(--cinza)}
+.caixa .preco{font:700 clamp(2.6rem,6vw,3.4rem)/1 var(--display);color:var(--marinho);margin:.3rem 0 .2rem;font-variant-numeric:tabular-nums}
+.caixa .preco small{font-size:1.1rem;vertical-align:super;margin-right:.2rem}
+.caixa .parc{color:var(--cinza);font-size:.92rem;margin-bottom:1.4rem}
+.caixa ul{list-style:none;padding:0;margin:0 0 1.6rem;display:grid;gap:.55rem}
+.caixa li{padding-left:1.6rem;position:relative}
+.caixa li::before{content:"";position:absolute;left:0;top:.45em;width:.95rem;height:.55rem;border-left:2.5px solid var(--ambar);border-bottom:2.5px solid var(--ambar);transform:rotate(-45deg)}
+.caixa .btn{width:100%;justify-content:center}
+.garantia{display:flex;gap:1rem;align-items:center;margin-top:1.4rem;font-size:.9rem;color:var(--cinza)}
+.garantia b{font:700 1.6rem var(--display);color:var(--marinho);line-height:1}
+
+/* faq */
+.faq{max-width:760px;margin-top:2rem}
+.faq details{border-bottom:1px solid var(--linha);padding:1.1rem 0}
+.faq summary{font:600 1.05rem var(--display);color:var(--marinho);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--ambar);font-size:1.4rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq summary:focus-visible{outline:2px solid var(--ambar);outline-offset:4px}
+.faq details p{color:var(--cinza);margin-top:.7rem;max-width:64ch}
+
+footer{padding-block:2.2rem;font-size:.85rem;color:var(--azul-claro)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+.nota{font-size:.82rem;color:var(--azul-claro);margin-top:1rem}
+
+@media (max-width:860px){
+  .hero-grid,.dor,.oferta,.autor{grid-template-columns:1fr}
+  .capa3d{width:min(70%,260px);order:-1}
+  .perfis,.partes{grid-template-columns:1fr}
+  .paginas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .difs{grid-template-columns:1fr}
+  .autor img{max-width:220px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="simbolo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#E3A008"/><path d="M50 2 A48 48 0 0 0 50 98 Z" fill="#FFFFFF"/><path d="M28 52 L44 68 L74 34" fill="none" stroke="#0B1F3A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="hero escuro">
+  <svg class="marca" aria-hidden="true"><use href="#simbolo"/></svg>
+  <div class="wrap">
+    <div class="topo">
+      <div class="logo"><svg aria-hidden="true"><use href="#simbolo"/></svg><div>Rodolpho<small>LICITAÇÕES</small></div></div>
+      <div class="selo">PARA QUEM COMPRA</div>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>Licitação<br><span>na prática</span></h1>
+        <p class="sub">O guia do servidor público: do PCA à fiscalização</p>
+        <p class="gancho">Chegou um processo pedindo um DFD e você nunca fez um? Meses depois, foi designado fiscal do contrato que ajudou a pedir? Este guia mostra, passo a passo, o que é seu em cada etapa – e como fazer bem feito.</p>
+        <a class="btn" href="#oferta">Quero o guia por R$ 34,90</a>
+        <div class="fatos"><span>E-book em PDF</span><span>82 páginas</span><span>Acesso imediato</span><span>Garantia de 7 dias</span></div>
+      </div>
+      <div class="capa3d"><img src="img/capa.png" alt="Capa do e-book Licitação na Prática" width="874" height="1240"></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap dor">
+    <div>
+      <span class="rotulo">Você já passou por isso</span>
+      <h2>A contratação começa no seu setor. O problema é que ninguém explica como.</h2>
+      <p class="lead">A maioria dos processos que voltam com apontamentos nasceu lá no começo: num pedido vago, numa quantidade sem base, num termo de referência copiado de outro órgão. E quem pediu quase sempre vira o fiscal.</p>
+    </div>
+    <div class="cena">
+      <p>Alguém fala em <strong>ETP</strong>, <strong>termo de referência</strong>, <strong>pesquisa de preços</strong>, <strong>PCA</strong>.</p>
+      <p>Você preenche do jeito que dá. O processo volta. Você corrige. Ele volta de novo.</p>
+      <p>Seis meses depois, sai uma portaria: você foi designado <strong>fiscal</strong> do contrato.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gelo">
+  <div class="wrap">
+    <span class="rotulo">Para quem é</span>
+    <h2>Feito para o servidor que está no meio do processo</h2>
+    <div class="perfis">
+      <article class="perfil">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+        <h3>Vai pedir uma contratação</h3>
+        <p>Precisa fazer o DFD, ajudar no ETP, especificar o objeto e não sabe por onde começar.</p>
+        <p class="ir">Leia na ordem, do início ao fim.</p>
+      </article>
+      <article class="perfil">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="11" height="16" rx="1.5"/><path d="M8.5 4V2.5h4V4M8 9l1.2 1.2L11.5 8M8 14h4"/><circle cx="17" cy="16" r="3"/><path d="M19.2 18.2 21 20"/></svg>
+        <h3>Foi designado fiscal</h3>
+        <p>Recebeu a portaria e precisa saber o que registrar, como receber o objeto e o que fazer quando algo dá errado.</p>
+        <p class="ir">Comece pela Parte 3.</p>
+      </article>
+      <article class="perfil">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 19c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5M13.5 18.5c.4-2.2 1.6-3.4 3-3.4s2.6 1.2 3 3.4"/></svg>
+        <h3>Chefia ou autoridade</h3>
+        <p>Quer entender quem faz o quê, o que a autoridade decide e o que esperar de cada setor.</p>
+        <p class="ir">Vá direto aos capítulos 2 e 9.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="escuro">
+  <div class="wrap">
+    <span class="rotulo">O que tem dentro</span>
+    <h2>12 capítulos curtos, da necessidade ao recebimento</h2>
+    <div class="partes">
+      <div class="parte"><h3>Parte 1</h3><p class="tit">Antes de pedir qualquer coisa</p>
+        <ol><li><b>1</b>A contratação começa no seu setor<i>4 min</i></li><li><b>2</b>Quem é quem<i>7 min</i></li></ol></div>
+      <div class="parte"><h3>Parte 2</h3><p class="tit">A jornada do requisitante</p>
+        <ol><li><b>3</b>PCA: o plano que vem antes do pedido<i>6 min</i></li><li><b>4</b>DFD: transformar o problema em pedido<i>6 min</i></li><li><b>5</b>ETP: escolher a solução antes de contratar<i>8 min</i></li><li><b>6</b>Pesquisa de mercado x pesquisa de preços<i>9 min</i></li><li><b>7</b>TR: dizer exatamente o que se quer<i>11 min</i></li><li><b>8</b>Os erros que fazem o processo voltar<i>3 min</i></li><li><b>9</b>Depois que o processo sai do seu setor<i>8 min</i></li></ol></div>
+      <div class="parte"><h3>Parte 3</h3><p class="tit">Quando o requisitante vira fiscal</p>
+        <ol><li><b>10</b>Você foi designado fiscal. E agora?<i>4 min</i></li><li><b>11</b>Fiscalizando na prática<i>5 min</i></li><li><b>12</b>Os erros mais comuns do fiscal<i>5 min</i></li></ol></div>
+    </div>
+    <p class="total">Cerca de 1h15 de leitura no total – capítulos para ler um por vez, entre uma tarefa e outra.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="rotulo">Veja por dentro</span>
+    <h2>Diagramado para consultar no dia a dia</h2>
+    <div class="paginas">
+      <figure><img src="img/sumario.png" alt="Sumário do guia com links para cada capítulo" loading="lazy"><figcaption>Sumário clicável: um toque leva ao capítulo.</figcaption></figure>
+      <figure><img src="img/dfd.png" alt="Página com o DFD da personagem preenchido" loading="lazy"><figcaption>DFD preenchido com o caso que atravessa o guia.</figcaption></figure>
+      <figure><img src="img/pesquisa.png" alt="Página com exemplo de pesquisa de preços" loading="lazy"><figcaption>Pesquisa de preços com cálculo passo a passo.</figcaption></figure>
+      <figure><img src="img/tr.png" alt="Página com o mapa do Termo de Referência" loading="lazy"><figcaption>Mapa do TR: o que preencher e o que apagar.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="gelo">
+  <div class="wrap">
+    <span class="rotulo">Por que este guia é diferente</span>
+    <h2>Menos teoria, mais "o que eu faço agora"</h2>
+    <div class="difs">
+      <div class="dif"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3.2"/><path d="M5.5 20c.8-3.8 3.4-5.8 6.5-5.8s5.7 2 6.5 5.8"/></svg><div><h3>Um caso real do início ao fim</h3><p>Você acompanha a Joyce, chefe de um setor administrativo, comprando material de expediente e contratando a manutenção dos aparelhos de ar – até virar fiscal dos contratos que pediu.</p></div></div>
+      <div class="dif"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg><div><h3>As três camadas de cada documento</h3><p>O que só você sabe, o que você decide com apoio e o que é padrão do modelo. Um TR de 30 páginas deixa de assustar.</p></div></div>
+      <div class="dif"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="m8.5 8.5 1.2 1.2 2.3-2.4M13.5 8.5H16M8.5 13.5l1.2 1.2 2.3-2.4M13.5 13.5H16"/></svg><div><h3>Checklists antes de assinar</h3><p>Cada documento termina com um "Revise antes de assinar". Os erros que fazem o processo voltar ficam numa tabela de consulta rápida.</p></div></div>
+      <div class="dif"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3 10h18L12 4 3 10Z"/></svg><div><h3>Serve para qualquer órgão</h3><p>Baseado na Lei 14.133/2021, em tom neutro: União, estados e municípios. Artigos conferidos na fonte oficial, já com a mudança da LC 238/2026 para 2027.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap autor">
+    <img src="img/autor.jpg" alt="Rodolpho Lemos" width="320" height="320" loading="lazy">
+    <div class="txt">
+      <span class="rotulo">Quem escreveu</span>
+      <h2>Rodolpho Lemos</h2>
+      <p class="cred">Administrador · Pós-graduado em Licitações e Contratos</p>
+      <p>Servidor público, militar da Marinha do Brasil, com mais de 10 anos em licitações e contratos. Já atuou como agente de contratação, equipe de apoio, equipe de planejamento e fiscal de contrato – passou por quase todas as etapas que o guia descreve.</p>
+      <p>"Muitos servidores enfrentam dificuldades não por falta de comprometimento, mas porque ninguém explicou, de forma clara, o que precisa ser feito."</p>
+    </div>
+  </div>
+</section>
+
+<section class="escuro" id="oferta">
+  <div class="wrap oferta">
+    <div>
+      <span class="rotulo">Comece hoje</span>
+      <h2>Seu próximo pedido, bem feito do começo ao fim</h2>
+      <p class="lead">Leve o guia completo para consultar sempre que um processo chegar à sua mesa.</p>
+    </div>
+    <div class="caixa">
+      <p class="de">Licitação na Prática – e-book completo</p>
+      <p class="preco"><small>R$</small>34,90</p>
+      <p class="parc">à vista ou parcelado no cartão</p>
+      <ul>
+        <li>E-book em PDF com 82 páginas</li>
+        <li>12 capítulos com tempo de leitura</li>
+        <li>Sumário clicável e checklists</li>
+        <li>Acesso imediato após a compra</li>
+      </ul>
+      <a class="btn" href="#oferta">Quero o guia agora</a>
+      <div class="garantia"><b>7</b><span>dias de garantia: se não gostar, pede o reembolso direto pela Hotmart.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="rotulo">Dúvidas frequentes</span>
+    <h2>Antes de comprar</h2>
+    <div class="faq">
+      <details><summary>Serve para servidor de prefeitura e de estado?</summary><p>Sim. O guia é baseado na Lei 14.133/2021, que vale para todos os entes. Quando um ponto depende do regulamento do seu órgão, o texto avisa.</p></details>
+      <details><summary>Nunca fiz um DFD nem um ETP. Vou entender?</summary><p>Esse é exatamente o público do guia. A linguagem é simples, sem juridiquês, e cada documento vem com um exemplo preenchido.</p></details>
+      <details><summary>Já sou fiscal. O guia me ajuda?</summary><p>Sim. A Parte 3 é toda sobre fiscalização: primeiros passos depois da portaria, registros, recebimento, notificações e os erros mais comuns.</p></details>
+      <details><summary>Como recebo o e-book?</summary><p>Logo após a confirmação do pagamento, você recebe o acesso pela Hotmart e pode baixar o PDF para ler no computador, no tablet ou no celular.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Basta pedir o reembolso pela própria Hotmart.</p></details>
+      <details><summary>O guia substitui uma orientação jurídica?</summary><p>Não. É um conteúdo educativo, para entender o processo e o seu papel nele. Casos concretos devem seguir o regulamento do seu órgão e a orientação da assessoria jurídica.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="escuro">
+  <div class="wrap">
+    <span>Rodolpho Licitações · Contratações públicas na prática</span>
+    <span>@rodolpholicitacoes · rodolpho.licitacoes@gmail.com</span>
+  </div>
+</footer>
+
+</body>
+</html>
