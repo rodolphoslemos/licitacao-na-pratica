@@ -147,6 +147,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 .kit .selo-bonus{display:inline-block;background:var(--ambar);color:var(--marinho-profundo);font:700 .72rem var(--display);letter-spacing:.12em;padding:.35rem .8rem;border-radius:99px;margin-bottom:1rem}
 .kit .nota-kit{margin-top:1.4rem;font-size:.9rem;color:var(--cinza)}
 @media (max-width:860px){.kit{grid-template-columns:1fr}.kit img{order:-1}}
+.pill-bonus{display:inline-flex;align-items:center;gap:.55rem;background:var(--ambar);color:var(--marinho-profundo);font:700 .8rem var(--display);letter-spacing:.1em;text-transform:uppercase;padding:.5rem 1rem .5rem .55rem;border-radius:99px;text-decoration:none;margin-bottom:1.4rem;box-shadow:0 8px 22px -10px rgba(227,160,8,.8)}
+.pill-bonus b{background:var(--marinho-profundo);color:var(--ambar);border-radius:99px;padding:.2rem .6rem;letter-spacing:.04em}
+.pill-bonus:hover{transform:translateY(-1px)}
+.capa3d{position:relative}
+.sticker{position:absolute;top:-4%;right:-8%;z-index:2;width:132px;height:132px;border-radius:50%;background:var(--ambar);color:var(--marinho-profundo);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(12deg);box-shadow:0 14px 30px -10px rgba(0,0,0,.55);border:3px dashed rgba(11,31,58,.35);text-decoration:none}
+.sticker strong{font:700 2.4rem/1 var(--display)}
+.sticker span{font:700 .72rem/1.15 var(--display);letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:860px){.sticker{width:100px;height:100px;right:-4%}.sticker strong{font-size:1.8rem}.sticker span{font-size:.6rem}}
+@media (prefers-reduced-motion:reduce){.pill-bonus:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -163,13 +172,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
     </div>
     <div class="hero-grid">
       <div>
+        <a class="pill-bonus" href="#kit"><b>Incluso</b>8 modelos comentados</a>
         <h1>Licitação<br><span>na prática</span></h1>
         <p class="sub">O guia do servidor público: do PCA à fiscalização</p>
         <p class="gancho">Chegou um processo pedindo um DFD e você nunca fez um? Meses depois, foi designado fiscal do contrato que ajudou a pedir? Este guia mostra, passo a passo, o que é seu em cada etapa – e como fazer bem feito.</p>
         <a class="btn" href="https://pay.hotmart.com/S106987653H">Quero o guia por R$ 34,90</a>
         <div class="fatos"><span>E-book em PDF</span><span>82 páginas</span><span>+ Kit com 8 modelos</span><span>Acesso imediato</span><span>Garantia de 7 dias</span></div>
       </div>
-      <div class="capa3d"><img src="img/capa.png" alt="Capa do e-book Licitação na Prática" width="874" height="1240"></div>
+      <div class="capa3d"><a class="sticker" href="#kit" aria-label="Ver os 8 modelos inclusos"><strong>+8</strong><span>modelos<br>inclusos</span></a><img src="img/capa.png" alt="Capa do e-book Licitação na Prática" width="874" height="1240"></div>
     </div>
   </div>
 </header>
@@ -274,7 +284,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 <section class="gelo" id="kit">
   <div class="wrap kit">
     <div>
-      <span class="selo-bonus">BÔNUS INCLUSO</span>
+      <span class="selo-bonus">INCLUSO NO E-BOOK</span>
       <h2>Acompanha o Kit do Requisitante</h2>
       <p class="lead">Modelos comentados para usar no dia a dia: cada um com uma página "Como usar", o exemplo preenchido e, ao lado de cada parte, o porquê de estar escrito assim.</p>
       <ul>
@@ -307,7 +317,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
         <li>E-book em PDF com 82 páginas</li>
         <li>12 capítulos curtos e diretos</li>
         <li>Sumário clicável e checklists</li>
-        <li><b>Bônus:</b> Kit do Requisitante, com 7 modelos comentados e planilha de controle de saldo</li>
+        <li><b>Incluso:</b> Kit do Requisitante, com 7 modelos comentados e planilha de controle de saldo</li>
         <li>Acesso imediato após a compra</li>
       </ul>
       <a class="btn" href="https://pay.hotmart.com/S106987653H">Quero o guia agora</a>
