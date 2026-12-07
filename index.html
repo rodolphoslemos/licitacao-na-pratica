@@ -138,6 +138,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
   .difs{grid-template-columns:1fr}
   .autor img{max-width:220px}
 }
+.kit{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.kit ul{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:.85rem}
+.kit li{display:grid;grid-template-columns:2.4rem 1fr;gap:.8rem;align-items:start}
+.kit li .n{font:700 .8rem var(--display);color:var(--marinho);background:var(--branco);border:1px solid var(--linha);border-radius:.5rem;height:2.4rem;display:flex;align-items:center;justify-content:center}
+.kit li b{display:block;font:600 1rem var(--display);color:var(--marinho)}
+.kit li span{color:var(--cinza);font-size:.95rem}
+.kit .selo-bonus{display:inline-block;background:var(--ambar);color:var(--marinho-profundo);font:700 .72rem var(--display);letter-spacing:.12em;padding:.35rem .8rem;border-radius:99px;margin-bottom:1rem}
+.kit .nota-kit{margin-top:1.4rem;font-size:.9rem;color:var(--cinza)}
+@media (max-width:860px){.kit{grid-template-columns:1fr}.kit img{order:-1}}
 </style>
 </head>
 <body>
@@ -158,7 +167,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
         <p class="sub">O guia do servidor público: do PCA à fiscalização</p>
         <p class="gancho">Chegou um processo pedindo um DFD e você nunca fez um? Meses depois, foi designado fiscal do contrato que ajudou a pedir? Este guia mostra, passo a passo, o que é seu em cada etapa – e como fazer bem feito.</p>
         <a class="btn" href="https://pay.hotmart.com/S106987653H">Quero o guia por R$ 34,90</a>
-        <div class="fatos"><span>E-book em PDF</span><span>82 páginas</span><span>Acesso imediato</span><span>Garantia de 7 dias</span></div>
+        <div class="fatos"><span>E-book em PDF</span><span>82 páginas</span><span>+ Kit com 8 modelos</span><span>Acesso imediato</span><span>Garantia de 7 dias</span></div>
       </div>
       <div class="capa3d"><img src="img/capa.png" alt="Capa do e-book Licitação na Prática" width="874" height="1240"></div>
     </div>
@@ -262,6 +271,27 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
   </div>
 </section>
 
+<section class="gelo" id="kit">
+  <div class="wrap kit">
+    <div>
+      <span class="selo-bonus">BÔNUS INCLUSO</span>
+      <h2>Acompanha o Kit do Requisitante</h2>
+      <p class="lead">Modelos comentados para usar no dia a dia: cada um com uma página "Como usar", o exemplo preenchido e, ao lado de cada parte, o porquê de estar escrito assim.</p>
+      <ul>
+        <li><span class="n">01</span><div><b>DFD comentado</b><span>A justificativa com as 4 perguntas e a memória de cálculo das quantidades.</span></div></li>
+        <li><span class="n">02</span><div><b>ETP comentado</b><span>As seções do ETP, com as obrigatórias marcadas e o levantamento de mercado.</span></div></li>
+        <li><span class="n">03</span><div><b>TR de compras (registro de preços)</b><span>Só a parte que cabe ao requisitante, pronta para seguir o modelo oficial.</span></div></li>
+        <li><span class="n">04</span><div><b>TR de serviço</b><span>Inventário, rotina, prazos, regra de peças e indicadores para medir o serviço.</span></div></li>
+        <li><span class="n">05</span><div><b>Nota técnica de pesquisa de preços</b><span>Texto-base com a IN 65/2021 consolidada: é só manter o que se aplica.</span></div></li>
+        <li><span class="n">06</span><div><b>Registro de ocorrências do fiscal</b><span>Exemplo preenchido e páginas em branco para usar.</span></div></li>
+        <li><span class="n">07</span><div><b>Controle de saldo da ata</b><span>Passo a passo em PDF e planilha em Excel que calcula o saldo e avisa quando ele está acabando.</span></div></li>
+      </ul>
+      <p class="nota-kit">Modelos de estudo, com caso fictício, para usar como referência ao preencher no sistema do seu órgão.</p>
+    </div>
+    <img src="img/kit.png" alt="Páginas dos modelos comentados do Kit do Requisitante" width="900" height="640" loading="lazy">
+  </div>
+</section>
+
 <section class="escuro" id="oferta">
   <div class="wrap oferta">
     <div>
@@ -277,6 +307,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
         <li>E-book em PDF com 82 páginas</li>
         <li>12 capítulos curtos e diretos</li>
         <li>Sumário clicável e checklists</li>
+        <li><b>Bônus:</b> Kit do Requisitante, com 7 modelos comentados e planilha de controle de saldo</li>
         <li>Acesso imediato após a compra</li>
       </ul>
       <a class="btn" href="https://pay.hotmart.com/S106987653H">Quero o guia agora</a>
@@ -293,7 +324,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
       <details><summary>Serve para servidor de prefeitura e de estado?</summary><p>Sim. O guia é baseado na Lei 14.133/2021, que vale para todos os entes. Quando um ponto depende do regulamento do seu órgão, o texto avisa.</p></details>
       <details><summary>Nunca fiz um DFD nem um ETP. Vou entender?</summary><p>Esse é exatamente o público do guia. A linguagem é simples, sem juridiquês, e cada documento vem com um exemplo preenchido.</p></details>
       <details><summary>Já sou fiscal. O guia me ajuda?</summary><p>Sim. A Parte 3 é toda sobre fiscalização: primeiros passos depois da portaria, registros, recebimento, notificações e os erros mais comuns.</p></details>
-      <details><summary>Como recebo o e-book?</summary><p>Logo após a confirmação do pagamento, você recebe o acesso pela Hotmart e pode baixar o PDF para ler no computador, no tablet ou no celular.</p></details>
+      <details><summary>O que vem no Kit do Requisitante?</summary><p>Modelos comentados de DFD, ETP, TR de compras, TR de serviço, nota técnica de pesquisa de preços, registro de ocorrências e controle de saldo da ata (em PDF e em planilha). Eles servem de guia para preencher os documentos no sistema do seu órgão ou a partir dos modelos oficiais.</p></details>
+      <details><summary>Como recebo o e-book?</summary><p>Logo após a confirmação do pagamento, você recebe o acesso pela Hotmart e pode baixar o e-book e os arquivos do kit para ler no computador, no tablet ou no celular.</p></details>
       <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Basta pedir o reembolso pela própria Hotmart.</p></details>
       <details><summary>O guia substitui uma orientação especializada?</summary><p>Não. É um conteúdo educativo, para entender o processo e o seu papel nele. Casos concretos devem seguir o regulamento do seu órgão e a orientação da assessoria especializada.</p></details>
     </div>
