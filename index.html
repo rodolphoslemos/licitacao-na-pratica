@@ -48,8 +48,9 @@ h2{font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.18;color:var(--marinho);ma
 .logo small{display:block;font:600 .62rem var(--display);letter-spacing:.3em;color:var(--ambar)}
 .selo{border:1.5px solid var(--branco);border-radius:99px;padding:.35rem .9rem;font:600 .7rem var(--display);letter-spacing:.08em}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4rem);align-items:center;position:relative}
-.hero h1{font-size:clamp(2.6rem,6.5vw,4.4rem);line-height:1.08;text-transform:uppercase;letter-spacing:-.01em}
-.hero h1 span{color:var(--ambar)}
+.hero .nome{font:600 .95rem/1.4 var(--display);color:var(--azul-claro);margin-bottom:.9rem}
+.hero h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.14;letter-spacing:-.01em}
+.hero h1 span{color:var(--ambar);display:block}
 .hero .sub{font:500 clamp(1.1rem,2vw,1.35rem)/1.4 var(--texto);color:var(--azul-claro);margin:1rem 0 1.5rem}
 .hero .gancho{color:var(--branco);max-width:46ch;margin-bottom:2rem}
 .hero .fatos{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:1.1rem;font-size:.88rem;color:var(--azul-claro)}
@@ -156,7 +157,47 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 .sticker span{font:700 .72rem/1.15 var(--display);letter-spacing:.06em;text-transform:uppercase}
 @media (max-width:860px){.sticker{width:100px;height:100px;right:-4%}.sticker strong{font-size:1.8rem}.sticker span{font-size:.6rem}}
 @media (prefers-reduced-motion:reduce){.pill-bonus:hover{transform:none}}
+
+/* comparação: campo em branco x mesmo campo comentado */
+.compara{display:grid;grid-template-columns:.8fr 1.6fr;gap:1.4rem;margin-top:2.2rem;align-items:stretch}
+.folha{background:var(--branco);border:1px solid var(--linha);border-radius:.8rem;padding:1.4rem;min-width:0;display:flex;flex-direction:column}
+.folha .etiqueta{align-self:flex-start;font:600 .8rem var(--display);border-radius:99px;padding:.35rem .9rem;margin-bottom:1.1rem;border:1.5px solid var(--marinho);color:var(--marinho)}
+.folha.cheia .etiqueta{background:var(--marinho);color:var(--branco)}
+.folha h3{font-size:1.05rem;color:var(--marinho);margin-bottom:.7rem}
+.campo{border:1px solid var(--linha);border-radius:.5rem;background:var(--gelo);padding:1rem;font-size:.95rem}
+.vazio{flex:1;min-height:9rem;color:var(--cinza)}
+.lado{display:grid;grid-template-columns:1.5fr 1fr;gap:1rem;align-items:start}
+.porque{background:#FFF6E3;border-radius:.5rem;padding:1rem;font-size:.92rem}
+.porque h4{font:600 .95rem var(--display);margin:0 0 .5rem}
+.porque ol{margin:.6rem 0 0;padding-left:1.2rem;display:grid;gap:.5rem}
+.porque span{display:block;color:var(--cinza)}
+.compara-fim{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;align-items:center;justify-content:space-between;margin-top:1.6rem}
+.compara-fim p{color:var(--cinza);font-size:.9rem;max-width:56ch}
+.acoes{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn-claro{background:var(--branco);box-shadow:inset 0 0 0 2px var(--marinho);color:var(--marinho)}
+.btn-claro:hover{box-shadow:inset 0 0 0 2px var(--marinho),0 10px 24px -12px rgba(21,58,107,.6)}
+.btn:focus-visible{outline-color:var(--marinho)}
+.escuro .btn:focus-visible{outline-color:var(--branco)}
+.caixa .btn:focus-visible{outline-color:var(--marinho)}
+@media (max-width:860px){.compara{grid-template-columns:1fr}.vazio{min-height:6rem}}
+@media (max-width:560px){.lado{grid-template-columns:1fr}}
+
+/* depoimentos */
+.depoimentos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.2rem;margin-top:2.2rem}
+.depoimento{margin:0;background:var(--gelo);border-radius:.8rem;padding:1.4rem}
+.depoimento blockquote{margin:0 0 1rem}
+.depoimento figcaption{font-size:.92rem;color:var(--cinza)}
+.depoimento b{display:block;font-family:var(--display);color:var(--marinho)}
 </style>
+<!-- Hotmart Analytics: conta as visitas à página -->
+<script id="hotmart_launcher_script">
+(function(l,a,u,n,c,h,e,r){l['HotmartLauncherObject']=c;l[c]=l[c]||function(){
+(l[c].q=l[c].q||[]).push(arguments)},l[c].l=1*new Date();h=a.createElement(u),
+e=a.getElementsByTagName(u)[0];h.async=1;h.src=n;e.parentNode.insertBefore(h,e)
+})(window,document,'script','//launcher.hotmart.com/launcher.js','hot');
+
+hot('account','bb99511f-3eb5-3ba3-bfad-b57b992c4319');
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -172,17 +213,57 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
     </div>
     <div class="hero-grid">
       <div>
-        <h1>Licitação<br><span>na prática</span></h1>
-        <p class="sub">O guia do servidor público: do PCA à fiscalização</p>
+        <p class="nome">Licitação na Prática · o guia do servidor público</p>
+        <h1>O sistema te dá o modelo. <span>Este guia te mostra o que escrever nele.</span></h1>
+        <p class="sub">Do PCA à fiscalização, com exemplos preenchidos e comentados</p>
         <a class="pill-bonus" href="#kit"><b>Incluso</b>7 modelos comentados</a>
-        <p class="gancho">Chegou um processo pedindo um DFD e você nunca fez um? Meses depois, foi designado fiscal do contrato que ajudou a pedir? Este guia mostra, passo a passo, o que é seu em cada etapa – e como fazer bem feito.</p>
-        <a class="btn" href="https://pay.hotmart.com/S106987653H">Quero o guia por R$ 34,90</a>
-        <div class="fatos"><span>E-book em PDF</span><span>82 páginas</span><span>+ Kit com 7 modelos</span><span>Acesso imediato</span><span>Garantia de 7 dias</span></div>
+        <p class="gancho">Chegou um processo pedindo um DFD e você nunca fez um? Meses depois, foi designado fiscal do contrato que ajudou a pedir? Este guia mostra, passo a passo, o que é seu em cada etapa, como preencher e quais erros fazem o processo voltar.</p>
+        <a class="btn" data-compra="abertura" href="https://pay.hotmart.com/S106987653H?sck=site%7Cabertura">Quero o guia por R$ 34,90</a>
+        <div class="fatos"><span>E-book em PDF</span><span>82 páginas</span><span>+ Kit com 7 modelos comentados</span><span>Acesso imediato</span><span>Garantia de 7 dias</span></div>
       </div>
-      <div class="capa3d"><a class="sticker" href="#kit" aria-label="Ver os 7 modelos inclusos"><strong>+7</strong><span>modelos<br>inclusos</span></a><img src="img/capa.png" alt="Capa do e-book Licitação na Prática" width="874" height="1240"></div>
+      <div class="capa3d"><a class="sticker" href="#kit" aria-label="Ver os 7 modelos inclusos"><strong>+7</strong><span>modelos<br>comentados</span></a><img src="img/capa.png" alt="Capa do e-book Licitação na Prática" width="874" height="1240"></div>
     </div>
   </div>
 </header>
+
+<section class="gelo" id="exemplo">
+  <div class="wrap">
+    <span class="rotulo">Veja a diferença</span>
+    <h2>O modelo mostra o campo. O guia mostra o que vai dentro.</h2>
+    <p class="lead">Este é o campo de justificativa do DFD, em branco e como ele aparece no kit que acompanha o guia.</p>
+    <div class="compara">
+      <div class="folha">
+        <span class="etiqueta">Modelo em branco</span>
+        <h3>Justificativa da necessidade</h3>
+        <div class="campo vazio">[preencher]</div>
+      </div>
+      <div class="folha cheia">
+        <span class="etiqueta">O mesmo campo no kit</span>
+        <h3>Justificativa da necessidade</h3>
+        <div class="lado">
+          <p class="campo">O material de expediente é consumido de forma contínua por todos os setores do órgão. O histórico do almoxarifado dos últimos 24 meses indica consumo médio de 90 resmas de papel por mês, com picos no início dos semestres, e o estoque atual atende cerca de 45 dias. A falta desses itens compromete atividades essenciais, como protocolo, atendimento ao público e emissão de documentos. As quantidades foram estimadas a partir do consumo histórico, ajustadas pela previsão de chegada de 15 novos servidores. Como o consumo é contínuo e difícil de prever com exatidão, a aquisição parcelada ao longo do ano mostra-se a mais adequada, o que será avaliado no ETP. A demanda consta do Plano de Contratações Anual de 2027.</p>
+          <div class="porque">
+            <h4>As 4 perguntas</h4>
+            <p>Uma boa justificativa responde:</p>
+            <ol>
+              <li>Qual é o problema? <span>Estoque acabando</span></li>
+              <li>O que acontece se nada for feito? <span>Protocolo e atendimento param</span></li>
+              <li>De onde saiu a quantidade? <span>24 meses de histórico + 15 servidores</span></li>
+              <li>Está no PCA? <span>Sim, PCA 2027</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="compara-fim">
+      <p>Trecho do DFD comentado, um dos 7 modelos do kit. Caso fictício, para usar como referência. Quer ver o modelo inteiro antes de comprar? Deixe seu e-mail e WhatsApp e receba este na hora, sem pagar nada.</p>
+      <div class="acoes">
+      <a class="btn" data-compra="exemplo" href="https://pay.hotmart.com/S106987653H?sck=site%7Cexemplo">Quero o guia por R$ 34,90</a>
+      <a class="btn btn-claro" href="https://docs.google.com/forms/d/1M5vPFmve-tDks7WRRz19WxFgtjNZ8RwSiL8JR5DdOc4/viewform">Receber o DFD grátis</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section>
   <div class="wrap dor">
@@ -260,7 +341,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
     <span class="rotulo">Por que este guia é diferente</span>
     <h2>Menos teoria, mais "o que eu faço agora"</h2>
     <div class="difs">
-      <div class="dif"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3.2"/><path d="M5.5 20c.8-3.8 3.4-5.8 6.5-5.8s5.7 2 6.5 5.8"/></svg><div><h3>Um caso real do início ao fim</h3><p>Você acompanha a Joyce, chefe de um setor administrativo, comprando material de expediente e contratando a manutenção dos aparelhos de ar – até virar fiscal dos contratos que pediu.</p></div></div>
+      <div class="dif"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3.2"/><path d="M5.5 20c.8-3.8 3.4-5.8 6.5-5.8s5.7 2 6.5 5.8"/></svg><div><h3>Um caso completo, do início ao fim</h3><p>Você acompanha a Joyce, personagem fictícia que chefia um setor administrativo, comprando material de expediente e contratando a manutenção dos aparelhos de ar – até virar fiscal dos contratos que pediu.</p></div></div>
       <div class="dif"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg><div><h3>As três camadas de cada documento</h3><p>O que só você sabe, o que você decide com apoio e o que é padrão do modelo. Um TR de 30 páginas deixa de assustar.</p></div></div>
       <div class="dif"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="m8.5 8.5 1.2 1.2 2.3-2.4M13.5 8.5H16M8.5 13.5l1.2 1.2 2.3-2.4M13.5 13.5H16"/></svg><div><h3>Checklists antes de assinar</h3><p>Cada documento termina com um "Revise antes de assinar". Os erros que fazem o processo voltar ficam numa tabela de consulta rápida.</p></div></div>
       <div class="dif"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3 10h18L12 4 3 10Z"/></svg><div><h3>Serve para qualquer órgão</h3><p>Baseado na Lei 14.133/2021, em tom neutro: União, estados e municípios. Artigos conferidos na fonte oficial, já com a mudança da LC 238/2026 para 2027.</p></div></div>
@@ -286,7 +367,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
     <div>
       <span class="selo-bonus">INCLUSO NO E-BOOK</span>
       <h2>Acompanha o Kit do Requisitante</h2>
-      <p class="lead">Modelos comentados para usar no dia a dia: cada um com uma página "Como usar", o exemplo preenchido e, ao lado de cada parte, o porquê de estar escrito assim.</p>
+      <p class="lead">Modelos comentados para usar no dia a dia, cada um com uma página "Como usar" e comentários ao lado que explicam o porquê. Seis trazem o exemplo preenchido; a nota técnica de pesquisa de preços é um texto-base para você completar.</p>
       <ul>
         <li><span class="n">01</span><div><b>DFD comentado</b><span>A justificativa com as 4 perguntas e a memória de cálculo das quantidades.</span></div></li>
         <li><span class="n">02</span><div><b>ETP comentado</b><span>As seções do ETP, com as obrigatórias marcadas e o levantamento de mercado.</span></div></li>
@@ -301,6 +382,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
     <img src="img/kit.png" alt="Páginas dos modelos comentados do Kit do Requisitante" width="900" height="640" loading="lazy">
   </div>
 </section>
+
+<!-- DEPOIMENTOS: seção pronta, fora do ar. Para publicar: usar só opiniões reais e autorizadas,
+     preencher os campos entre colchetes, repetir a <figure> para cada pessoa
+     e apagar as linhas "INÍCIO OCULTO" e "FIM OCULTO". -->
+<!-- INÍCIO OCULTO
+<section id="depoimentos">
+  <div class="wrap">
+    <span class="rotulo">Quem já leu</span>
+    <h2>O que dizem os servidores que usaram o guia</h2>
+    <div class="depoimentos">
+      <figure class="depoimento">
+        <blockquote>[opinião da pessoa, nas palavras dela]</blockquote>
+        <figcaption><b>[nome autorizado]</b>[cargo ou função]</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+FIM OCULTO -->
 
 <section class="escuro" id="oferta">
   <div class="wrap oferta">
@@ -320,7 +419,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
         <li><b>Incluso:</b> Kit do Requisitante, com 7 modelos comentados (o controle de saldo também em Excel editável)</li>
         <li>Acesso imediato após a compra</li>
       </ul>
-      <a class="btn" href="https://pay.hotmart.com/S106987653H">Quero o guia agora</a>
+      <a class="btn" data-compra="oferta" href="https://pay.hotmart.com/S106987653H?sck=site%7Coferta">Quero o guia agora</a>
       <div class="garantia"><b>7</b><span>dias de garantia: se não gostar, pede o reembolso direto pela Hotmart.</span></div>
     </div>
   </div>
@@ -331,6 +430,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
     <span class="rotulo">Dúvidas frequentes</span>
     <h2>Antes de comprar</h2>
     <div class="faq">
+      <details><summary>O sistema do meu órgão já tem modelos. Por que eu preciso do guia?</summary><p>O modelo traz os campos. O guia explica o que escrever nos que cabem a você, mostra um exemplo preenchido e aponta os erros que fazem o processo voltar. Você continua usando o sistema e os modelos do seu órgão.</p></details>
       <details><summary>Serve para servidor de prefeitura e de estado?</summary><p>Sim. O guia é baseado na Lei 14.133/2021, que vale para todos os entes. Quando um ponto depende do regulamento do seu órgão, o texto avisa.</p></details>
       <details><summary>Nunca fiz um DFD nem um ETP. Vou entender?</summary><p>Esse é exatamente o público do guia. A linguagem é simples, sem juridiquês, e cada documento vem com um exemplo preenchido.</p></details>
       <details><summary>Já sou fiscal. O guia me ajuda?</summary><p>Sim. A Parte 3 é toda sobre fiscalização: primeiros passos depois da portaria, registros, recebimento, notificações e os erros mais comuns.</p></details>
@@ -349,5 +449,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
   </div>
 </footer>
 
+<script>
+/* Identifica na Hotmart (código SCK) de onde veio a visita e qual botão foi clicado: origem|botão.
+   Ex.: o link do site com ?utm_source=anuncio gera "anuncio|abertura". Limite da Hotmart: 30 caracteres, sem "_". */
+(function(){
+  var q=new URLSearchParams(location.search);
+  var origem=(q.get('sck')||q.get('src')||q.get('utm_source')||'site').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'')||'site';
+  document.querySelectorAll('a[data-compra]').forEach(function(a){
+    var u=new URL(a.href), botao=a.dataset.compra;
+    u.searchParams.set('sck',origem.slice(0,29-botao.length)+'|'+botao);
+    q.forEach(function(v,k){ if(k.indexOf('utm_')===0) u.searchParams.set(k,v); });
+    a.href=u.href;
+  });
+})();
+</script>
 </body>
 </html>
